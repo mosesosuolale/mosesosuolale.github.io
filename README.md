@@ -9,8 +9,8 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | Path | Purpose |
 | --- | --- |
 | `index.html` | All page content |
-| `styles.css` | Layout and type |
-| `script.js` | Theme toggle, mobile menu, experience filters |
+| `styles.css` | Editorial layout and type (Fraunces + Inter) |
+| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
 | `assets/favicon.svg` | Vector browser icon |
 | `assets/favicon-32x32.png` | 32px PNG icon |
@@ -95,4 +95,4 @@ To add another real video, duplicate an `<article class="video-card">` inside `.
 
 ## Theme
 
-The first visit uses the cream layout. The header control switches to dark and stores the choice in `localStorage` under the key `theme` (`light` or `dark`).
+The first visit opens on cream. Display type is Fraunces; navigation and body copy are Inter. The header control switches to Dark Chocolate and stores the choice in `localStorage` under the key `theme` (`light` or `dark`). The portrait sits on the right of the hero, over muted sage arches.

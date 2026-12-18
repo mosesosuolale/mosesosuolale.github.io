@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/images/moses-suit-cutout.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
   <script>
@@ -61,8 +61,9 @@
   <header class="site-header" id="top">
     <div class="header-bar wrap">
       <a class="brand" href="#top" aria-label="OMAT — Moses Osuolale Abiola">
-        <img class="logo-light" src="assets/omat-logo-light.svg" width="36" height="36" alt="">
-        <img class="logo-dark" src="assets/omat-logo-dark.svg" width="36" height="36" alt="">
+        <img class="logo-light" src="assets/omat-logo-light.svg" width="34" height="34" alt="">
+        <img class="logo-dark" src="assets/omat-logo-dark.svg" width="34" height="34" alt="">
+        <span class="brand-name">OMAT</span>
       </a>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="#about">About</a>
@@ -78,7 +79,10 @@
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.2 8.2 0 1 0 5 12.2A7 7 0 0 1 15.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
-        <a class="header-cv" href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a>
+        <a class="header-cv" href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8.2 10.2 12 14l3.8-3.8M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download CV</span>
+        </a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
     </div>
@@ -88,26 +92,37 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Available for new roles · No scheduling conflicts</p>
+          <p class="descriptor">
+            <span>Digital media professional</span>
+            <span class="descriptor-rule" aria-hidden="true"></span>
+          </p>
           <h1 id="hero-title">
-            <span>Moses Osuolale</span>
-            <span>Abiola</span>
+            <span class="name-given">Moses Osuolale</span>
+            <span class="name-family">Abiola</span>
           </h1>
-          <p class="omat"><strong>OMAT</strong> — Osuolale · Moses · Abiola · Tosin</p>
           <p class="role-line">Live Stream Producer, Video Editor &amp; Digital Marketing Specialist</p>
-          <p class="lede">I produce live football and church broadcasts, edit video and photography, and have handled digital marketing, outreach, and CRM work for remote clients.</p>
-          <p class="location">Jos, Plateau State, Nigeria · Remote worldwide &amp; relocation with visa sponsorship</p>
+          <p class="lede">I produce live football and church broadcasts, edit video and photography, and manage digital marketing, outreach, and CRM work for remote clients.</p>
+          <p class="location">Jos, Plateau State, Nigeria · Available for remote roles worldwide &amp; relocation with visa sponsorship</p>
           <div class="actions">
-            <a class="btn btn-primary" href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a>
-            <a class="btn btn-line" href="#videos">Watch Broadcasts</a>
+            <a class="btn btn-primary" href="#work">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.2v9.6l8.2-4.8L9 7.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>View My Work</span>
+            </a>
+            <a class="btn btn-line" href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8.2 10.2 12 14l3.8-3.8M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Download CV</span>
+            </a>
           </div>
         </div>
         <figure class="hero-portrait">
-          <div class="hero-arch" aria-hidden="true"></div>
+          <div class="hero-arches" aria-hidden="true">
+            <span class="arch arch-back"></span>
+            <span class="arch arch-mid"></span>
+          </div>
           <img
             src="assets/images/moses-suit-cutout.webp"
             srcset="assets/images/moses-suit-cutout-900.webp 810w, assets/images/moses-suit-cutout.webp 1215w"
-            sizes="(min-width: 900px) 42vw, 88vw"
+            sizes="(min-width: 900px) 42vw, 78vw"
             width="1215"
             height="1800"
             alt="Moses Osuolale Abiola in a grey suit and blue tie"
@@ -120,89 +135,77 @@
     <section class="metrics" aria-label="Selected results">
       <ol class="wrap metrics-grid">
         <li>
+          <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.5v3M16 3.5v3M4 9.5h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           <p class="metric-value">5+</p>
-          <p class="metric-label">Years</p>
-          <p class="metric-note">Live broadcast production</p>
+          <p class="metric-label">Years Experience</p>
         </li>
         <li>
+          <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 18.5c.4-2.4 2.2-3.6 4.5-3.6s4.1 1.2 4.5 3.6M13.2 15.2c1.6-.3 3.2.3 4.3 2.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           <p class="metric-value">18,275</p>
-          <p class="metric-label">People reached in 9 days</p>
-          <p class="metric-note">Pocket Bible campaign</p>
+          <p class="metric-label">People Reached</p>
         </li>
         <li>
+          <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 9.2 11l3.2 3.2L20 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 7H20v5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <p class="metric-value">9.44×</p>
-          <p class="metric-label">Avg ROAS</p>
-          <p class="metric-note">Meta Ads Manager</p>
+          <p class="metric-label">Average ROAS</p>
         </li>
         <li>
-          <p class="metric-value">200K</p>
-          <p class="metric-label">Leads contacted</p>
-          <p class="metric-note">Smartlead.ai</p>
+          <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 13.2 5.8 16.5a1.6 1.6 0 0 0 2.2 2.2l2.4-1.4M15.8 13.2l2.4 3.3a1.6 1.6 0 0 1-2.2 2.2l-2.4-1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 12.5 10.2 8.2a2 2 0 0 1 3.6 0L16 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="metric-value">200K+</p>
+          <p class="metric-label">Leads Contacted</p>
         </li>
       </ol>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">About</p>
-          <div>
-            <h2 id="about-title">About me</h2>
-          </div>
-        </div>
+        <h2 id="about-title">About</h2>
         <div class="about-grid">
           <div class="about-copy">
             <p>For about five years I have directed live broadcasts for football matches, including Dreamer FC fixtures such as matches against Plateau United, and for church and nonprofit services. The work covers multi-camera setups, audio, internet failover, crew direction on headset, and streaming with vMix, StreamYard, and OBS Studio.</p>
             <p>I edit in CapCut with custom SRT and ASS captions, and turnaround can reach 20–25 reels in a day. I use Claude, Grok, and Codex on that pipeline. Since 2020 I have also done remote digital marketing, Meta ads, cold email in Smartlead.ai, and GoHighLevel automation. I am pursuing an MBA at Miva Open University from Jos, Plateau State, Nigeria, and I am open to remote roles worldwide and to relocation with visa sponsorship.</p>
           </div>
-          <aside class="about-card">
-            <dl>
-              <div>
-                <dt>Location</dt>
-                <dd>Jos, Plateau State, Nigeria (UTC+1)</dd>
-              </div>
-              <div>
-                <dt>Availability</dt>
-                <dd>Available now · No scheduling conflicts</dd>
-              </div>
-              <div>
-                <dt>Core stack</dt>
-                <dd>vMix · StreamYard · OBS · CapCut · Meta Ads · GoHighLevel</dd>
-              </div>
-              <div>
-                <dt>Education</dt>
-                <dd>MBA in progress, Miva Open University · B.Sc. (Ed.) Social Studies Education, University of Jos</dd>
-              </div>
-            </dl>
-          </aside>
+          <dl class="fact-ledger">
+            <div>
+              <dt>Location</dt>
+              <dd>Jos, Plateau State, Nigeria (UTC+1)</dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd>Available now · No scheduling conflicts</dd>
+            </div>
+            <div>
+              <dt>Core stack</dt>
+              <dd>vMix · StreamYard · OBS · CapCut · Meta Ads · GoHighLevel</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>MBA in progress, Miva Open University · B.Sc. (Ed.) Social Studies Education, University of Jos</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <section id="services" class="section" aria-labelledby="services-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">01</p>
-          <div>
-            <h2 id="services-title">Services</h2>
-            <p class="section-intro">Live production, editing, marketing, and CRM systems.</p>
-          </div>
-        </div>
-        <div class="service-grid">
-          <article class="service">
-            <p class="card-index">01</p>
+        <h2 id="services-title">Services</h2>
+        <p class="section-intro">Live production, editing, marketing, and CRM systems.</p>
+        <div class="service-list">
+          <article class="service-row">
+            <p class="row-index">01</p>
             <h3>Live Broadcast Production</h3>
             <p>Directing multi-camera football matches and church broadcasts with crew headset coordination and live stream failover.</p>
             <p class="deliver">vMix · StreamYard · OBS Studio</p>
           </article>
-          <article class="service">
-            <p class="card-index">02</p>
+          <article class="service-row">
+            <p class="row-index">02</p>
             <h3>Video Editing &amp; Visuals</h3>
             <p>Fast-turnaround YouTube videos, reels (up to 20–25/day), custom SRT/ASS captions, and AI video workflows.</p>
             <p class="deliver">CapCut · SRT &amp; ASS · AI Video</p>
           </article>
-          <article class="service">
-            <p class="card-index">03</p>
+          <article class="service-row">
+            <p class="row-index">03</p>
             <h3>Digital Marketing &amp; CRM</h3>
             <p>Paid social campaigns, cold email lead generation, and automated GoHighLevel funnels for remote teams.</p>
             <p class="deliver">Meta Ads · Smartlead.ai · GoHighLevel</p>
@@ -211,16 +214,56 @@
       </div>
     </section>
 
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Campaign &amp; platform proof</h2>
+        <p class="section-intro">Screenshots from live accounts. Select one to read the figures at full size. The Pocket Bible campaign was a Free Plus Shipping affiliate effort aimed at Christian content creators, across newsletters, social media, video, and Meta ads. It drew 18,275 interested people in 9 days.</p>
+        <div class="proof-grid">
+          <button class="proof-card" type="button" data-src="assets/images/proof-smartlead.webp" data-alt="Smartlead.ai dashboard for Cold Email Campaign – Revenue Drive" data-caption="Cold email and lead generation. Smartlead.ai, Cold Email Campaign – Revenue Drive: 200k leads contacted, 58,420 opened, 12,860 positive replies, 5,420 booked.">
+            <span class="proof-frame">
+              <img src="assets/images/proof-smartlead.webp" width="1759" height="894" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="proof-copy">
+              <span class="proof-title">Smartlead.ai · Revenue Drive</span>
+              <span class="deliver">200k leads contacted · 58,420 opened · 12,860 positive replies · 5,420 booked</span>
+            </span>
+          </button>
+          <button class="proof-card" type="button" data-src="assets/images/proof-ghl.webp" data-alt="GoHighLevel conversations and CRM pipeline dashboard" data-caption="GoHighLevel and CRM operations. Conversations dashboard: 248 total conversations, 137 new contacts, 42 conversions, 16.9% conversion rate.">
+            <span class="proof-frame">
+              <img src="assets/images/proof-ghl.webp" width="1760" height="884" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="proof-copy">
+              <span class="proof-title">Conversations &amp; pipeline</span>
+              <span class="deliver">248 total conversations · 137 new contacts · 42 conversions · 16.9% conversion rate</span>
+            </span>
+          </button>
+          <button class="proof-card" type="button" data-src="assets/images/proof-meta.webp" data-alt="Meta Ads Manager performance results" data-caption="Meta ads and paid social. Ads Manager results: 110 purchases, $9.62 per purchase, $1,151.21 spent, $10,863.36 purchase conversion value, 9.44x average ROAS.">
+            <span class="proof-frame">
+              <img src="assets/images/proof-meta.webp" width="1833" height="858" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="proof-copy">
+              <span class="proof-title">Ads Manager results</span>
+              <span class="deliver">110 purchases · $9.62 per purchase · $1,151.21 spent · $10,863.36 conversion value · 9.44x average ROAS</span>
+            </span>
+          </button>
+          <button class="proof-card" type="button" data-src="assets/images/proof-outlook.webp" data-alt="Outlook calendar showing a schedule of Zoom, Google Meet, Teams, and phone interviews" data-caption="Executive coordination and appointment booking. Outlook calendar used to coordinate a high-volume schedule of Zoom, Google Meet, Teams, and phone interviews.">
+            <span class="proof-frame">
+              <img src="assets/images/proof-outlook.webp" width="1649" height="954" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="proof-copy">
+              <span class="proof-title">Outlook interview calendar</span>
+              <span class="deliver">Zoom · Google Meet · Teams · Phone interviews</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section id="videos" class="section" aria-labelledby="video-title">
       <div class="wrap">
         <span id="video" class="visually-hidden">Live broadcasts</span>
-        <div class="section-head">
-          <p class="section-index">02</p>
-          <div>
-            <h2 id="video-title">Live broadcasts</h2>
-            <p class="section-intro">Broadcasts where I was part of the live production team, podcast episodes I edited, and matches I volunteered on.</p>
-          </div>
-        </div>
+        <h2 id="video-title">Live broadcasts</h2>
+        <p class="section-intro">Broadcasts where I was part of the live production team, podcast episodes I edited, and matches I volunteered on.</p>
         <div class="video-grid">
           <article class="video-card">
             <div class="video-embed">
@@ -297,61 +340,10 @@
       </div>
     </section>
 
-    <section id="work" class="section" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">03</p>
-          <div>
-            <h2 id="work-title">Campaign &amp; platform proof</h2>
-            <p class="section-intro">Screenshots from live accounts. Select one to read the figures at full size. The Pocket Bible campaign was a Free Plus Shipping affiliate effort aimed at Christian content creators, across newsletters, social media, video, and Meta ads. It drew 18,275 interested people in 9 days.</p>
-          </div>
-        </div>
-        <div class="proof-grid">
-          <button class="proof-card" type="button" data-src="assets/images/proof-smartlead.webp" data-alt="Smartlead.ai dashboard for Cold Email Campaign – Revenue Drive" data-caption="Cold email and lead generation. Smartlead.ai, Cold Email Campaign – Revenue Drive: 200k leads contacted, 58,420 opened, 12,860 positive replies, 5,420 booked.">
-            <img src="assets/images/proof-smartlead.webp" width="1759" height="894" alt="" loading="lazy" decoding="async">
-            <span class="proof-copy">
-              <span class="kicker">Cold email &amp; lead generation</span>
-              <span class="proof-title">Smartlead.ai · Revenue Drive</span>
-              <span class="deliver">200k leads contacted · 58,420 opened · 12,860 positive replies · 5,420 booked</span>
-            </span>
-          </button>
-          <button class="proof-card" type="button" data-src="assets/images/proof-ghl.webp" data-alt="GoHighLevel conversations and CRM pipeline dashboard" data-caption="GoHighLevel and CRM operations. Conversations dashboard: 248 total conversations, 137 new contacts, 42 conversions, 16.9% conversion rate.">
-            <img src="assets/images/proof-ghl.webp" width="1760" height="884" alt="" loading="lazy" decoding="async">
-            <span class="proof-copy">
-              <span class="kicker">GoHighLevel &amp; CRM operations</span>
-              <span class="proof-title">Conversations &amp; pipeline</span>
-              <span class="deliver">248 total conversations · 137 new contacts · 42 conversions · 16.9% conversion rate</span>
-            </span>
-          </button>
-          <button class="proof-card" type="button" data-src="assets/images/proof-meta.webp" data-alt="Meta Ads Manager performance results" data-caption="Meta ads and paid social. Ads Manager results: 110 purchases, $9.62 per purchase, $1,151.21 spent, $10,863.36 purchase conversion value, 9.44x average ROAS.">
-            <img src="assets/images/proof-meta.webp" width="1833" height="858" alt="" loading="lazy" decoding="async">
-            <span class="proof-copy">
-              <span class="kicker">Meta ads &amp; paid social</span>
-              <span class="proof-title">Ads Manager results</span>
-              <span class="deliver">110 purchases · $9.62 per purchase · $1,151.21 spent · $10,863.36 conversion value · 9.44x average ROAS</span>
-            </span>
-          </button>
-          <button class="proof-card" type="button" data-src="assets/images/proof-outlook.webp" data-alt="Outlook calendar showing a schedule of Zoom, Google Meet, Teams, and phone interviews" data-caption="Executive coordination and appointment booking. Outlook calendar used to coordinate a high-volume schedule of Zoom, Google Meet, Teams, and phone interviews.">
-            <img src="assets/images/proof-outlook.webp" width="1649" height="954" alt="" loading="lazy" decoding="async">
-            <span class="proof-copy">
-              <span class="kicker">Executive coordination &amp; appointment booking</span>
-              <span class="proof-title">Outlook interview calendar</span>
-              <span class="deliver">Zoom · Google Meet · Teams · Phone interviews</span>
-            </span>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <section id="experience" class="section" aria-labelledby="experience-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">04</p>
-          <div>
-            <h2 id="experience-title">Experience</h2>
-            <p class="section-intro">Currently available for new roles. No active scheduling conflicts. Every role below is past or on hold, with no current duties.</p>
-          </div>
-        </div>
+        <h2 id="experience-title">Experience</h2>
+        <p class="section-intro">Currently available for new roles. No active scheduling conflicts. Every role below is past or on hold, with no current duties.</p>
         <div class="filters" role="group" aria-label="Filter experience by category">
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter-btn" type="button" data-filter="broadcast" aria-pressed="false">Broadcast &amp; Media</button>
@@ -361,14 +353,13 @@
         <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
         <div class="roles" id="roles">
           <article class="role" data-category="marketing">
-            <div class="role-top">
-              <p>Jan 2021 – 2026</p>
-              <p class="role-tag">Marketing &amp; Social</p>
+            <div class="role-meta">
+              <p class="role-dates">Jan 2021 – 2026</p>
+              <p class="role-status">Remote Contract — Currently On Hold (inactive for the past 8 months)</p>
             </div>
             <div class="role-body">
               <h3>Media and Communications Coordinator</h3>
               <p class="org">Terrific30 · Norway (Remote)</p>
-              <p class="role-status">Remote Contract — Currently On Hold (inactive for the past 8 months)</p>
               <ul class="points">
                 <li>This remote contract has been on hold for the past 8 months, so there are no current duties or scheduling conflicts.</li>
                 <li>Looked after social media accounts, email newsletters, and press releases.</li>
@@ -379,14 +370,13 @@
           </article>
 
           <article class="role" data-category="marketing">
-            <div class="role-top">
-              <p>Jan 2020 – 2026</p>
-              <p class="role-tag">Marketing &amp; Social</p>
+            <div class="role-meta">
+              <p class="role-dates">Jan 2020 – 2026</p>
+              <p class="role-status">Remote Contract — Currently On Hold (inactive for the past 8 months)</p>
             </div>
             <div class="role-body">
               <h3>Lead Generator</h3>
               <p class="org">Terrific30 · Norway (Remote)</p>
-              <p class="role-status">Remote Contract — Currently On Hold (inactive for the past 8 months)</p>
               <ul class="points">
                 <li>Part of the same Terrific30 remote contract, which has been on hold for the past 8 months, with no current duties or scheduling conflicts.</li>
                 <li>Researched and qualified prospective clients and partners online, then contacted them through cold email campaigns in Smartlead.ai, including Cold Email Campaign – Revenue Drive.</li>
@@ -397,14 +387,13 @@
           </article>
 
           <article class="role" data-category="broadcast">
-            <div class="role-top">
-              <p>Jan 2021 – Oct 2026</p>
-              <p class="role-tag">Broadcast &amp; Media</p>
+            <div class="role-meta">
+              <p class="role-dates">Jan 2021 – Oct 2026</p>
+              <p class="role-status">Past role · project-based · Jan 2021 – Oct 2026 · Dreamer FC dissolved</p>
             </div>
             <div class="role-body">
               <h3>Live Streaming Broadcaster (Freelance)</h3>
               <p class="org">Dreamer FC, Ladies Christian Foundation &amp; Church Media Teams · Jos, Nigeria</p>
-              <p class="role-status">Past role · project-based · Jan 2021 – Oct 2026 · Dreamer FC dissolved</p>
               <ul class="points">
                 <li>Streamed matches and events for Dreamer FC, a football club in Plateau State that has since dissolved, for about five years. Matches included fixtures against Plateau United. This was project-based and is not currently active.</li>
                 <li>Livestreamed services for Ladies Christian Foundation and for church congregations, using vMix, StreamYard, and OBS Studio to send the stream to several platforms at once.</li>
@@ -415,14 +404,13 @@
           </article>
 
           <article class="role" data-category="broadcast">
-            <div class="role-top">
-              <p>Jan 2020 – Oct 2026</p>
-              <p class="role-tag">Broadcast &amp; Media</p>
+            <div class="role-meta">
+              <p class="role-dates">Jan 2020 – Oct 2026</p>
+              <p class="role-status">Past role (Jan 2020 – Oct 2026, not currently active)</p>
             </div>
             <div class="role-body">
               <h3>Creative Director, Video Editor &amp; Lead Photographer</h3>
               <p class="org">Omat Media House · Jos, Nigeria</p>
-              <p class="role-status">Past role (Jan 2020 – Oct 2026, not currently active)</p>
               <ul class="points">
                 <li>Founded and ran a media business offering photography and video work for brands, organizations, and individuals. The studio closed in Oct 2026 and is not a current commitment.</li>
                 <li>Shot and edited content that businesses and organizations used across their digital channels.</li>
@@ -433,14 +421,13 @@
           </article>
 
           <article class="role" data-category="crm">
-            <div class="role-top">
-              <p>2022 – 2023</p>
-              <p class="role-tag">CRM &amp; Ops</p>
+            <div class="role-meta">
+              <p class="role-dates">2022 – 2023</p>
+              <p class="role-status">Past role · ended 2023 · not currently active</p>
             </div>
             <div class="role-body">
               <h3>SaaS Operations &amp; Sales Support (Freelance)</h3>
               <p class="org">Retail SaaS platform for mobile phone sellers · Remote</p>
-              <p class="role-status">Past role · ended 2023 · not currently active</p>
               <ul class="points">
                 <li>Onboarded phone retailers onto the platform and helped them get their stores set up and listing products.</li>
                 <li>Answered retailer questions and troubleshot platform issues as they came up.</li>
@@ -451,14 +438,13 @@
           </article>
 
           <article class="role" data-category="crm">
-            <div class="role-top">
-              <p>Jan 2021 – Dec 2023</p>
-              <p class="role-tag">CRM &amp; Ops</p>
+            <div class="role-meta">
+              <p class="role-dates">Jan 2021 – Dec 2023</p>
+              <p class="role-status">Past role · ended Dec 2023 · not currently active</p>
             </div>
             <div class="role-body">
               <h3>GoHighLevel Funnel Builder (Freelance)</h3>
               <p class="org">Underdogs Enterprise · Remote</p>
-              <p class="role-status">Past role · ended Dec 2023 · not currently active</p>
               <ul class="points">
                 <li>Built sales funnels and landing pages in GoHighLevel for client campaigns.</li>
                 <li>Set up automated follow-up workflows and Zapier integrations, and kept pipeline stages up to date as leads moved through.</li>
@@ -505,37 +491,48 @@
 
     <section id="tools" class="section" aria-labelledby="tools-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">05</p>
-          <div>
-            <h2 id="tools-title">Tools</h2>
-            <p class="section-intro">Software and platforms used in this work.</p>
+        <h2 id="tools-title">Tools</h2>
+        <p class="ai-mark">Claude · Grok · Codex</p>
+        <p class="section-intro">I use Claude, Grok, and Codex daily to speed up video captioning and editing, research, campaign copy, outreach automation, and technical execution.</p>
+        <div class="tool-ledger">
+          <div class="tool-row">
+            <h3>Broadcast &amp; Live Streaming</h3>
+            <ul>
+              <li><span class="tool-logo logo-vmix" aria-hidden="true"></span><span>vMix</span></li>
+              <li><span class="tool-logo logo-streamyard" aria-hidden="true"></span><span>StreamYard</span></li>
+              <li><span class="tool-logo logo-obs" aria-hidden="true"></span><span>OBS Studio</span></li>
+            </ul>
+          </div>
+          <div class="tool-row">
+            <h3>Video Editing &amp; AI Pipeline</h3>
+            <ul>
+              <li><span class="tool-logo logo-capcut" aria-hidden="true"></span><span>CapCut <small>SRT/ASS captions</small></span></li>
+              <li><span class="tool-logo logo-claude" aria-hidden="true"></span><span>Claude</span></li>
+              <li><span class="tool-logo logo-grok" aria-hidden="true"></span><span>Grok</span></li>
+              <li><span class="tool-logo logo-codex" aria-hidden="true"></span><span>Codex</span></li>
+              <li><span class="tool-logo logo-chatgpt" aria-hidden="true"></span><span>ChatGPT</span></li>
+            </ul>
+          </div>
+          <div class="tool-row">
+            <h3>Marketing, Ads &amp; Outreach</h3>
+            <ul>
+              <li><span class="tool-logo logo-meta" aria-hidden="true"></span><span>Meta Ads Manager</span></li>
+              <li><span class="tool-logo logo-facebook" aria-hidden="true"></span><span>Facebook Insights</span></li>
+              <li><span class="tool-logo logo-instagram" aria-hidden="true"></span><span>Instagram Insights</span></li>
+              <li><span class="tool-logo logo-smartlead" aria-hidden="true"></span><span>Smartlead.ai</span></li>
+            </ul>
+          </div>
+          <div class="tool-row">
+            <h3>CRM, Automation &amp; Productivity</h3>
+            <ul>
+              <li><span class="tool-logo logo-gohighlevel" aria-hidden="true"></span><span>GoHighLevel</span></li>
+              <li><span class="tool-logo logo-zapier" aria-hidden="true"></span><span>Zapier</span></li>
+              <li><span class="tool-logo logo-clay" aria-hidden="true"></span><span>Clay</span></li>
+              <li><span class="tool-logo logo-google" aria-hidden="true"></span><span>Google Workspace</span></li>
+              <li><span class="tool-logo logo-microsoft" aria-hidden="true"></span><span>Microsoft Office <small>MOS 2025</small></span></li>
+            </ul>
           </div>
         </div>
-        <aside class="ai-note">
-          <p class="kicker">AI &amp; automation</p>
-          <p class="ai-tools">Claude · Grok · Codex</p>
-          <p class="copy">I use Claude, Grok, and Codex daily to speed up video captioning and editing, research, campaign copy, outreach automation, and technical execution.</p>
-        </aside>
-        <ul class="tool-list">
-          <li><span class="tool-logo logo-vmix" aria-hidden="true"></span><span class="tool-name">vMix</span></li>
-          <li><span class="tool-logo logo-streamyard" aria-hidden="true"></span><span class="tool-name">StreamYard</span></li>
-          <li><span class="tool-logo logo-obs" aria-hidden="true"></span><span class="tool-name">OBS Studio</span></li>
-          <li><span class="tool-logo logo-capcut" aria-hidden="true"></span><span class="tool-name">CapCut <small>SRT/ASS captions</small></span></li>
-          <li><span class="tool-logo logo-meta" aria-hidden="true"></span><span class="tool-name">Meta Ads Manager</span></li>
-          <li><span class="tool-logo logo-facebook" aria-hidden="true"></span><span class="tool-name">Facebook Insights</span></li>
-          <li><span class="tool-logo logo-instagram" aria-hidden="true"></span><span class="tool-name">Instagram Insights</span></li>
-          <li><span class="tool-logo logo-smartlead" aria-hidden="true"></span><span class="tool-name">Smartlead.ai</span></li>
-          <li><span class="tool-logo logo-gohighlevel" aria-hidden="true"></span><span class="tool-name">GoHighLevel</span></li>
-          <li><span class="tool-logo logo-zapier" aria-hidden="true"></span><span class="tool-name">Zapier</span></li>
-          <li><span class="tool-logo logo-clay" aria-hidden="true"></span><span class="tool-name">Clay</span></li>
-          <li><span class="tool-logo logo-google" aria-hidden="true"></span><span class="tool-name">Google Workspace</span></li>
-          <li><span class="tool-logo logo-microsoft" aria-hidden="true"></span><span class="tool-name">Microsoft Office <small>MOS 2025</small></span></li>
-          <li><span class="tool-logo logo-claude" aria-hidden="true"></span><span class="tool-name">Claude</span></li>
-          <li><span class="tool-logo logo-grok" aria-hidden="true"></span><span class="tool-name">Grok</span></li>
-          <li><span class="tool-logo logo-codex" aria-hidden="true"></span><span class="tool-name">Codex</span></li>
-          <li><span class="tool-logo logo-chatgpt" aria-hidden="true"></span><span class="tool-name">ChatGPT</span></li>
-        </ul>
       </div>
     </section>
 
@@ -543,7 +540,7 @@
       <div class="wrap contact-inner">
         <h2 id="contact-title">Let’s work together</h2>
         <p class="contact-lead">Based in Jos, Plateau State, Nigeria. Open to remote roles worldwide and relocation with visa sponsorship.</p>
-        <ul class="contact-chips">
+        <ul class="contact-links">
           <li>
             <a href="tel:+2349060158102">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.8h2l1.1 2.6-1.3 1a12 12 0 0 0 5.6 5.6l1-1.3 2.6 1.1v2a1.6 1.6 0 0 1-1.7 1.6A14.2 14.2 0 0 1 6.6 6.5 1.6 1.6 0 0 1 8.2 4.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -569,13 +566,16 @@
             </a>
           </li>
           <li>
-            <span class="chip-static">
+            <span class="link-static">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="11" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
               <span>Jos, Nigeria</span>
             </span>
           </li>
         </ul>
-        <a class="btn btn-primary" href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a>
+        <a class="btn btn-primary" href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8.2 10.2 12 14l3.8-3.8M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download CV</span>
+        </a>
       </div>
     </section>
   </main>
