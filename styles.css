@@ -307,7 +307,7 @@ section,
 .hero-grid {
   display: grid;
   gap: 1.5rem;
-  padding-top: 1.75rem;
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .hero-copy {
@@ -1071,18 +1071,21 @@ h2 {
     grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: end;
-    padding-top: 2rem;
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
   }
 
   .hero-portrait {
     grid-column: 1;
     grid-row: 1;
+    align-self: end;
   }
 
   .hero-copy {
     grid-column: 2;
     grid-row: 1;
-    padding-bottom: 2.25rem;
+    align-self: start;
+    padding-top: clamp(1.5rem, 3vw, 2.75rem);
+    padding-bottom: clamp(2rem, 4vw, 3.25rem);
   }
 
   .hero-portrait img {
