@@ -13,7 +13,8 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `script.js` | Theme toggle, mobile menu, experience filters |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
 | `assets/favicon.svg` | Vector browser icon |
-| `assets/favicon-32x32.png` | PNG fallback icon |
+| `assets/favicon-32x32.png` | 32px PNG icon |
+| `assets/favicon-16x16.png` | 16px PNG icon |
 | `assets/apple-touch-icon.png` | Home-screen icon |
 | `assets/images/` | Web-sized portraits and campaign screenshots |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
