@@ -841,8 +841,60 @@ h2 {
 }
 
 .tool-list li {
-  padding: 0.95rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.15rem;
+  padding: 0.65rem 0.15rem;
   border-bottom: 1px solid var(--line);
+}
+
+.tool-logo {
+  flex: 0 0 1.85rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  background: currentColor;
+  -webkit-mask-image: var(--logo);
+  mask-image: var(--logo);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.logo-vmix { --logo: url("assets/logos/vmix.svg"); }
+.logo-streamyard { --logo: url("assets/logos/streamyard.svg"); }
+.logo-obs { --logo: url("assets/logos/obs.svg"); }
+.logo-capcut { --logo: url("assets/logos/capcut.svg"); }
+.logo-meta { --logo: url("assets/logos/meta.svg"); }
+.logo-facebook { --logo: url("assets/logos/facebook.svg"); }
+.logo-instagram { --logo: url("assets/logos/instagram.svg"); }
+.logo-smartlead { --logo: url("assets/logos/smartlead.svg"); }
+.logo-gohighlevel { --logo: url("assets/logos/gohighlevel.svg"); }
+.logo-zapier { --logo: url("assets/logos/zapier.svg"); }
+.logo-clay { --logo: url("assets/logos/clay.svg"); }
+.logo-google { --logo: url("assets/logos/google.svg"); }
+.logo-microsoft { --logo: url("assets/logos/microsoft.svg"); }
+.logo-claude { --logo: url("assets/logos/claude.svg"); }
+.logo-grok { --logo: url("assets/logos/grok.svg"); }
+.logo-codex { --logo: url("assets/logos/codex.svg"); }
+.logo-chatgpt { --logo: url("assets/logos/chatgpt.svg"); }
+
+.tool-name {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.tool-name small {
+  display: block;
+  margin-top: 0.12rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .cred-grid {
@@ -979,13 +1031,15 @@ h2 {
 
 @media (min-width: 700px) {
   .tool-list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2.5rem;
     display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
   }
+}
 
-  .tool-list li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+@media (min-width: 1040px) {
+  .tool-list {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 
