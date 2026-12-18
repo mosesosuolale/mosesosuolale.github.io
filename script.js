@@ -4,11 +4,6 @@
   var root = document.documentElement;
   var themeBtn = document.getElementById("theme-toggle");
   var themeMeta = document.getElementById("theme-color");
-  var menuBtn = document.getElementById("menu-toggle");
-  var nav = document.getElementById("site-nav");
-  var filters = document.querySelectorAll("[data-filter]");
-  var roles = document.querySelectorAll(".role");
-  var status = document.getElementById("filter-status");
 
   function currentTheme() {
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -21,18 +16,13 @@
       root.removeAttribute("data-theme");
       theme = "light";
     }
-
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#111110" : "#f3f1eb");
+      themeMeta.setAttribute("content", theme === "dark" ? "#1D1814" : "#F8F3EA");
     }
-
     if (themeBtn) {
       var dark = theme === "dark";
       themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-      themeBtn.setAttribute(
-        "aria-label",
-        dark ? "Switch to light mode" : "Switch to dark mode"
-      );
+      themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     }
   }
 
@@ -44,11 +34,15 @@
       applyTheme(next);
       try {
         localStorage.setItem("theme", next);
-      } catch (err) {
-        /* Storage can be blocked. The toggle still works for this visit. */
-      }
+      } catch (err) {}
     });
   }
+
+  var menuBtn = document.getElementById("menu-toggle");
+  var nav = document.getElementById("site-nav");
+  var filters = document.querySelectorAll("[data-filter]");
+  var roles = document.querySelectorAll(".role");
+  var status = document.getElementById("filter-status");
 
   function setMenu(open) {
     if (!nav || !menuBtn) return;
@@ -79,8 +73,33 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.matchMedia("(min-width: 960px)").matches) setMenu(false);
+      if (window.matchMedia("(min-width: 980px)").matches) setMenu(false);
     });
+  }
+
+  var navLinks = nav ? nav.querySelectorAll("a[href^='#']") : [];
+  var spyTargets = [];
+  navLinks.forEach(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    var section = document.getElementById(id);
+    if (section) spyTargets.push({ link: link, section: section });
+  });
+
+  function markCurrent() {
+    var marker = window.scrollY + 96;
+    var current = null;
+    spyTargets.forEach(function (item) {
+      if (item.section.offsetTop <= marker) current = item;
+    });
+    spyTargets.forEach(function (item) {
+      if (item === current) item.link.setAttribute("aria-current", "true");
+      else item.link.removeAttribute("aria-current");
+    });
+  }
+
+  if (spyTargets.length) {
+    markCurrent();
+    window.addEventListener("scroll", markCurrent, { passive: true });
   }
 
   function filterLabel(name) {
@@ -146,22 +165,13 @@
 
   if (dialog) {
     dialog.addEventListener("click", function (event) {
-      var rect = dialog.getBoundingClientRect();
-      var inside =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      if (!inside) dialog.close();
+      if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", function () {
       if (lightboxImg) {
         lightboxImg.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
         lightboxImg.alt = "";
       }
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && dialog.open) dialog.close();
     });
   }
 })();

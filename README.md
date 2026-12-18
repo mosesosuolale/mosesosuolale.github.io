@@ -9,10 +9,13 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | Path | Purpose |
 | --- | --- |
 | `index.html` | All page content |
-| `styles.css` | Layout, type, and light/dark theme |
-| `script.js` | Theme toggle, mobile menu, experience filters |
+| `styles.css` | Editorial layout and type (Fraunces + Inter) |
+| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
-| `assets/favicon.svg` | Browser icon |
+| `assets/favicon.svg` | Vector browser icon |
+| `assets/favicon-32x32.png` | 32px PNG icon |
+| `assets/favicon-16x16.png` | 16px PNG icon |
+| `assets/apple-touch-icon.png` | Home-screen icon |
 | `assets/images/` | Web-sized portraits and campaign screenshots |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
 
@@ -24,7 +27,7 @@ From the repository root:
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. Use a local server rather than opening the file directly, so the PDF link and theme storage behave the way they will on GitHub Pages.
+Open `http://localhost:8080`. Use a local server rather than opening the file directly, so the PDF link behaves the way it will on GitHub Pages.
 
 ## GitHub Pages
 
@@ -59,16 +62,17 @@ That button appears in the header (desktop), the hero, the contact section, and 
 
 ## Portraits and proof screenshots
 
-Web-sized files live in `assets/images/`. The grey-suit portrait is the hero image. The black-and-white dark-suit portrait sits with Contact. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
+Web-sized files live in `assets/images/`. The hero uses a transparent cutout of the grey-suit portrait (`moses-suit-cutout.webp`, with a smaller sibling). The original studio file remains at `moses-suit.webp`. Contact is text and links only. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
 
 To replace a photo, export a WebP (portraits around 1400px wide, screenshots near their original width at quality 90) and keep the same file name, or update the `src` in `index.html`.
 
 ## YouTube videos
 
-`#video` already embeds three real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
+`#videos` already embeds five real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
 
 - `OuOtC62bcLc` and `NTJk4e_bXwg` — part of the live streaming production team
 - `Yt8L9ITHjL4` — edited select podcast episodes
+- `K4MVndspKZo` and `Vo4pC07ivkA` — volunteered on production
 
 To add another real video, duplicate an `<article class="video-card">` inside `.video-grid`. Replace the video ID in both the iframe `src` and the fallback link, and write a title that matches what Moses actually did on that video. Do not use a sample or someone else's video ID.
 
@@ -91,4 +95,4 @@ To add another real video, duplicate an `<article class="video-card">` inside `.
 
 ## Theme
 
-The first visit uses the light theme. The header control switches to dark mode and stores the choice in `localStorage` under the key `theme`.
+The first visit opens on cream. Display type is Fraunces; navigation and body copy are Inter. The header control switches to Dark Chocolate and stores the choice in `localStorage` under the key `theme` (`light` or `dark`). The portrait sits on the right of the hero, over muted sage arches.
