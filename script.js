@@ -119,4 +119,49 @@
       applyFilter(btn.getAttribute("data-filter"));
     });
   });
+
+  var dialog = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxCaption = document.getElementById("lightbox-caption");
+  var proofCards = document.querySelectorAll(".proof-card");
+
+  function openProof(card) {
+    if (!dialog || !lightboxImg || !lightboxCaption) return;
+    var src = card.getAttribute("data-src");
+    lightboxImg.src = src;
+    lightboxImg.alt = card.getAttribute("data-alt") || "";
+    lightboxCaption.textContent = card.getAttribute("data-caption") || "";
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      window.open(src, "_blank", "noopener");
+    }
+  }
+
+  proofCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openProof(card);
+    });
+  });
+
+  if (dialog) {
+    dialog.addEventListener("click", function (event) {
+      var rect = dialog.getBoundingClientRect();
+      var inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      if (!inside) dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      if (lightboxImg) {
+        lightboxImg.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+        lightboxImg.alt = "";
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && dialog.open) dialog.close();
+    });
+  }
 })();

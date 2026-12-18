@@ -13,6 +13,7 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `script.js` | Theme toggle, mobile menu, experience filters |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
 | `assets/favicon.svg` | Browser icon |
+| `assets/images/` | Web-sized portraits and campaign screenshots |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
 
 ## Preview locally
@@ -57,54 +58,37 @@ Keep dates, employers, and results aligned with the CV. Do not add metrics, test
 
 That button appears in the header (desktop), the hero, the contact section, and the footer.
 
-## Add a YouTube or showreel link later
+## Portraits and proof screenshots
 
-The page does not ship with a video block, because there is no showreel URL yet. Add one only when the video is real. Do not use a sample, placeholder, or someone else's video ID.
+Web-sized files live in `assets/images/`. The grey-suit portrait is the hero image. The two black-and-white portraits sit with Experience and Contact. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
 
-### Embedded video
+To replace a photo, export a WebP (portraits around 1400px wide, screenshots near their original width at quality 90) and keep the same file name, or update the `src` in `index.html`.
 
-Paste this section in `index.html` just before the contact section. Replace `VIDEO_ID` and the title with the real video. The `.video-embed` styles are already in `styles.css`.
+## YouTube videos
+
+`#video` already embeds three real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
+
+- `OuOtC62bcLc` and `NTJk4e_bXwg` — part of the live streaming production team
+- `Yt8L9ITHjL4` — edited select podcast episodes
+
+To add another real video, duplicate an `<article class="video-card">` inside `.video-grid`. Replace the video ID in both the iframe `src` and the fallback link, and write a title that matches what Moses actually did on that video. Do not use a sample or someone else's video ID.
 
 ```html
-<section id="showreel" class="section" aria-labelledby="showreel-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="section-index">06</p>
-      <h2 id="showreel-title">Showreel</h2>
-    </div>
-    <p class="section-intro">One sentence on what this video actually shows.</p>
-    <div class="video-embed">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-        title="Describe the real video"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
-    </div>
+<article class="video-card">
+  <div class="video-embed">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+      title="Describe the real video"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
   </div>
-</section>
+  <h3>Title</h3>
+  <p>One honest sentence about the role on this video.</p>
+  <a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch on YouTube</a>
+</article>
 ```
-
-Optional nav link, inside `#site-nav`:
-
-```html
-<a href="#showreel">Showreel</a>
-```
-
-To add another video, duplicate the `<div class="video-embed">` block with its own `title`.
-
-### Link only, no embed
-
-If you would rather send people to YouTube than embed the player:
-
-```html
-<p class="section-intro">
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch the showreel</a>
-</p>
-```
-
-Use the real URL. A link is enough until you want the player on the page.
 
 ## Theme
 
