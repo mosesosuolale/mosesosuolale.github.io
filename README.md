@@ -12,7 +12,9 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `styles.css` | Layout, type, and light/dark theme |
 | `script.js` | Theme toggle, mobile menu, experience filters |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
-| `assets/favicon.svg` | Browser icon |
+| `assets/favicon.svg` | Vector browser icon |
+| `assets/favicon-32x32.png` | PNG fallback icon |
+| `assets/apple-touch-icon.png` | Home-screen icon |
 | `assets/images/` | Web-sized portraits and campaign screenshots |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
 
@@ -59,13 +61,13 @@ That button appears in the header (desktop), the hero, the contact section, and 
 
 ## Portraits and proof screenshots
 
-Web-sized files live in `assets/images/`. The grey-suit portrait is the hero image. The black-and-white dark-suit portrait sits with Contact. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
+Web-sized files live in `assets/images/`. The hero uses a transparent cutout of the grey-suit portrait (`moses-suit-cutout.webp`, with a 900px-wide sibling). The original studio file remains at `moses-suit.webp`. Contact uses `moses-dark-suit-blend.webp`, with the outer edges matched to the espresso background so the portrait does not sit in a hard frame. The original black-and-white file remains at `moses-dark-suit.webp`. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
 
 To replace a photo, export a WebP (portraits around 1400px wide, screenshots near their original width at quality 90) and keep the same file name, or update the `src` in `index.html`.
 
 ## YouTube videos
 
-`#video` already embeds three real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
+`#videos` already embeds three real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
 
 - `OuOtC62bcLc` and `NTJk4e_bXwg` — part of the live streaming production team
 - `Yt8L9ITHjL4` — edited select podcast episodes
@@ -91,4 +93,4 @@ To add another real video, duplicate an `<article class="video-card">` inside `.
 
 ## Theme
 
-The first visit uses the light theme. The header control switches to dark mode and stores the choice in `localStorage` under the key `theme`.
+The first visit uses dark mode. The header control switches between dark and light and stores the choice in `localStorage` under the key `theme` (`dark` or `light`). A stored `light` value is the only case that opens in light mode.
