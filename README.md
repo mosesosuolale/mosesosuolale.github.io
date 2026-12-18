@@ -95,4 +95,4 @@ To add another real video, duplicate an `<article class="video-card">` inside `.
 
 ## Theme
 
-The site is a single cream layout. There is no theme toggle.
+The first visit uses the cream layout. The header control switches to dark and stores the choice in `localStorage` under the key `theme` (`light` or `dark`).

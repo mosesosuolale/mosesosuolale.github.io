@@ -1,6 +1,43 @@
 (function () {
   "use strict";
 
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme-toggle");
+  var themeMeta = document.getElementById("theme-color");
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+      theme = "light";
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "dark" ? "#1D1814" : "#F8F3EA");
+    }
+    if (themeBtn) {
+      var dark = theme === "dark";
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  }
+
+  applyTheme(currentTheme());
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (err) {}
+    });
+  }
+
   var menuBtn = document.getElementById("menu-toggle");
   var nav = document.getElementById("site-nav");
   var filters = document.querySelectorAll("[data-filter]");
