@@ -42,7 +42,6 @@ Change the text in `index.html`. The experience list is normal HTML, not a datab
 - `broadcast` — Broadcast & Media
 - `marketing` — Marketing & Social
 - `crm` — CRM & Ops
-- `leadership` — shown only when the filter is All
 
 Keep dates, employers, and results aligned with the CV. Do not add metrics, testimonials, client logos, or tool names that are not already documented.
 
@@ -60,7 +59,7 @@ That button appears in the header (desktop), the hero, the contact section, and 
 
 ## Portraits and proof screenshots
 
-Web-sized files live in `assets/images/`. The grey-suit portrait is the hero image. The two black-and-white portraits sit with Experience and Contact. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
+Web-sized files live in `assets/images/`. The grey-suit portrait is the hero image. The black-and-white dark-suit portrait sits with Contact. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
 
 To replace a photo, export a WebP (portraits around 1400px wide, screenshots near their original width at quality 90) and keep the same file name, or update the `src` in `index.html`.
 
