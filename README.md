@@ -18,6 +18,7 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `assets/favicon-16x16.png` | 16px PNG icon |
 | `assets/apple-touch-icon.png` | Home-screen icon |
 | `assets/images/` | Web-sized portraits and campaign screenshots |
+| `assets/logos/` | Local official tool logos used in the Tools section |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
 
 ## Preview locally
