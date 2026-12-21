@@ -256,6 +256,7 @@
   function hideOneOnOneNudge() {
     if (!oneOnOneNudge) return;
     oneOnOneNudge.hidden = true;
+    document.body.classList.remove("has-one-on-one-nudge");
   }
 
   function showOneOnOneNudge() {
@@ -263,6 +264,7 @@
     if (oneOnOneDialog && oneOnOneDialog.open) return;
     if (dialog && dialog.open) return;
     oneOnOneNudge.hidden = false;
+    document.body.classList.add("has-one-on-one-nudge");
     oneOnOneNudgeShown = true;
     if (oneOnOneNudgeTimer) {
       window.clearTimeout(oneOnOneNudgeTimer);
@@ -380,7 +382,10 @@
   }
 
   function showOneOnOneSuccess(payload, usedWebhook) {
-    if (oneOnOneForm) oneOnOneForm.hidden = true;
+    if (oneOnOneForm) {
+      oneOnOneForm.hidden = true;
+      oneOnOneForm.setAttribute("hidden", "");
+    }
     if (oneOnOneSuccess) oneOnOneSuccess.hidden = false;
     if (oneOnOneSuccessCopy) {
       oneOnOneSuccessCopy.textContent = usedWebhook
@@ -412,6 +417,7 @@
   function resetOneOnOneDialog() {
     if (oneOnOneForm) {
       oneOnOneForm.hidden = false;
+      oneOnOneForm.removeAttribute("hidden");
       oneOnOneForm.reset();
     }
     if (oneOnOneSuccess) oneOnOneSuccess.hidden = true;
