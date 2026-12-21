@@ -58,7 +58,7 @@ Keep dates, employers, and results aligned with the CV. Do not add metrics, test
 <a href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a>
 ```
 
-That button appears in the header (desktop), the hero, the contact section, and the footer.
+That button appears in the header, the hero, the contact section, and the footer.
 
 ## Portraits and proof screenshots
 
@@ -68,7 +68,7 @@ To replace a photo, export a WebP (portraits around 1400px wide, screenshots nea
 
 ## YouTube videos
 
-`#videos` already embeds five real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
+The Work section frames three campaigns as Goal → What I Did → Result, then shows the Smartlead.ai funnel as proportional bars. `#videos` already embeds five real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
 
 - `OuOtC62bcLc` and `NTJk4e_bXwg` — part of the live streaming production team
 - `Yt8L9ITHjL4` — edited select podcast episodes

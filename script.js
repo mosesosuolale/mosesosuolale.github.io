@@ -73,7 +73,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.matchMedia("(min-width: 980px)").matches) setMenu(false);
+      if (window.matchMedia("(min-width: 1100px)").matches) setMenu(false);
     });
   }
 
@@ -91,6 +91,9 @@
     spyTargets.forEach(function (item) {
       if (item.section.offsetTop <= marker) current = item;
     });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12) {
+      current = spyTargets[spyTargets.length - 1];
+    }
     spyTargets.forEach(function (item) {
       if (item === current) item.link.setAttribute("aria-current", "true");
       else item.link.removeAttribute("aria-current");
