@@ -23,7 +23,7 @@
       theme = "light";
     }
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#1D1814" : "#F8F3EA");
+      themeMeta.setAttribute("content", theme === "dark" ? "#1c1916" : "#f7f3ec");
     }
     if (themeBtn) {
       var dark = theme === "dark";
