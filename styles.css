@@ -1313,6 +1313,319 @@ section,
   color: var(--caramel);
 }
 
+.one-on-one-dialog {
+  width: min(40rem, calc(100vw - 1.25rem));
+  max-height: calc(100dvh - 1.25rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--sand);
+  background: var(--page);
+  color: var(--ink);
+}
+
+.one-on-one-dialog::backdrop {
+  background: rgba(29, 24, 20, 0.72);
+}
+
+.one-on-one-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 1.25rem);
+}
+
+.one-on-one-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem 0.55rem 1.1rem;
+  border-bottom: 1px solid var(--sand);
+}
+
+.one-on-one-kicker {
+  margin: 0;
+  color: var(--caramel);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.one-on-one-close,
+.one-on-one-nudge-dismiss {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--sand);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.one-on-one-close:hover,
+.one-on-one-nudge-dismiss:hover {
+  border-color: var(--caramel);
+  color: var(--caramel);
+}
+
+.one-on-one-body {
+  overflow: auto;
+  padding: 1.15rem 1.15rem 1.35rem;
+}
+
+.one-on-one-dialog h2 {
+  color: var(--heading);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.one-on-one-subcopy,
+.one-on-one-hint,
+.one-on-one-success p,
+.one-on-one-handoff p {
+  color: var(--stone);
+}
+
+.one-on-one-subcopy {
+  margin-top: 0.55rem;
+  max-width: 38rem;
+}
+
+.one-on-one-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem 1rem;
+  margin-top: 1.15rem;
+}
+
+.one-on-one-form[hidden],
+.one-on-one-success[hidden],
+.one-on-one-handoff[hidden],
+.one-on-one-spinner[hidden],
+.one-on-one-error[hidden],
+.one-on-one-form-error[hidden] {
+  display: none !important;
+}
+
+.one-on-one-field {
+  min-width: 0;
+}
+
+.one-on-one-field label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  color: var(--espresso);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.one-on-one-field .optional {
+  color: var(--stone);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.one-on-one-field input,
+.one-on-one-field select,
+.one-on-one-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--sand);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--oat) 45%, var(--page));
+  color: var(--ink);
+  font: inherit;
+}
+
+.one-on-one-field textarea {
+  min-height: 6.2rem;
+  resize: vertical;
+}
+
+.one-on-one-field input:focus-visible,
+.one-on-one-field select:focus-visible,
+.one-on-one-field textarea:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 2px;
+}
+
+.one-on-one-field input[aria-invalid="true"],
+.one-on-one-field select[aria-invalid="true"] {
+  border-color: #9A3B2F;
+}
+
+.one-on-one-error,
+.one-on-one-form-error {
+  margin: 0.3rem 0 0;
+  color: #9A3B2F;
+  font-size: 0.85rem;
+}
+
+.one-on-one-hint {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+}
+
+.one-on-one-submit-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.one-on-one-submit-row .btn {
+  min-width: 14rem;
+}
+
+.one-on-one-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid color-mix(in srgb, var(--cream) 35%, transparent);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  animation: one-on-one-spin 0.7s linear infinite;
+}
+
+.one-on-one-success {
+  margin-top: 1.15rem;
+}
+
+.one-on-one-success-copy {
+  color: var(--heading);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.one-on-one-handoff {
+  margin: 1rem 0;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--sand);
+  background: color-mix(in srgb, var(--oat) 55%, var(--page));
+}
+
+.one-on-one-handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.one-on-one-success .btn-line {
+  margin-top: 1rem;
+}
+
+.one-on-one-nudge {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 35;
+  width: min(20.5rem, calc(100vw - 2rem));
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid var(--sand);
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(29, 24, 20, 0.14);
+}
+
+.one-on-one-nudge[hidden] {
+  display: none !important;
+}
+
+body.has-one-on-one-nudge {
+  padding-bottom: 12rem;
+}
+
+.one-on-one-nudge p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.one-on-one-nudge-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.one-on-one-nudge .btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding-inline: 0.95rem;
+}
+
+.one-on-one-nudge-dismiss {
+  flex: 0 0 auto;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+@keyframes one-on-one-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .one-on-one-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .one-on-one-field-full,
+  .one-on-one-form-error,
+  .one-on-one-submit-row {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .one-on-one-nudge {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
+  }
+
+  body.has-one-on-one-nudge {
+    padding-bottom: 10.5rem;
+  }
+}
+
+:root[data-theme="dark"] .one-on-one-error,
+:root[data-theme="dark"] .one-on-one-form-error {
+  color: #F0B2A8;
+}
+
+:root[data-theme="dark"] .one-on-one-nudge {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .one-on-one-dialog .btn-primary,
+:root[data-theme="dark"] .one-on-one-nudge .btn-primary {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #1D1814;
+}
+
+:root[data-theme="dark"] .one-on-one-dialog .btn-primary:hover,
+:root[data-theme="dark"] .one-on-one-nudge .btn-primary:hover {
+  background: #93c97a;
+  border-color: #93c97a;
+  color: #1D1814;
+}
+
 .lightbox {
   width: min(1120px, calc(100vw - 1.25rem));
   max-height: calc(100dvh - 1.25rem);
@@ -1693,6 +2006,12 @@ section,
   html {
     scroll-behavior: auto;
   }
+
+  .one-on-one-spinner {
+    animation: none;
+    border-top-color: var(--cream);
+    opacity: 0.85;
+  }
 }
 
 @media print {
@@ -1702,7 +2021,9 @@ section,
   .actions,
   .theme-toggle,
   .closing-banner,
-  .contact-actions {
+  .contact-actions,
+  .one-on-one-nudge,
+  .one-on-one-dialog {
     display: none !important;
   }
 

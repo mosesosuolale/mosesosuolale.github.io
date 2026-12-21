@@ -586,7 +586,7 @@
           </article>
         </div>
         <div class="section-cta">
-          <a class="btn btn-primary" href="#contact">Discuss a Role or Project</a>
+          <button class="btn btn-primary js-open-one-on-one" type="button">Discuss a Role or Project</button>
         </div>
       </div>
     </section>
@@ -836,7 +836,7 @@
         <p class="closing-kicker">Available immediately</p>
         <h2 id="closing-title">Broadcasts that hold. Campaigns that bring leads.</h2>
         <p>Full-time roles and contracts, remote or on site. Let’s talk about the next production or campaign.</p>
-        <a class="btn btn-banner" href="#contact">Get in Touch</a>
+        <button class="btn btn-banner js-open-one-on-one" type="button">Book a One-on-One</button>
       </div>
     </section>
 
@@ -882,6 +882,96 @@
       <p><a href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a></p>
     </div>
   </footer>
+
+  <aside id="one-on-one-nudge" class="one-on-one-nudge" hidden aria-labelledby="one-on-one-nudge-copy">
+    <p id="one-on-one-nudge-copy">Looking for a Digital Marketing, CRM, or Live Broadcast partner? Book a quick 1-on-1 conversation.</p>
+    <div class="one-on-one-nudge-actions">
+      <button class="btn btn-primary js-open-one-on-one" type="button">Book a One-on-One</button>
+      <button class="one-on-one-nudge-dismiss" id="one-on-one-nudge-dismiss" type="button" aria-label="Dismiss booking invitation">×</button>
+    </div>
+  </aside>
+
+  <dialog id="one-on-one-dialog" class="one-on-one-dialog" aria-labelledby="one-on-one-title" aria-describedby="one-on-one-subcopy">
+    <div class="one-on-one-panel">
+      <div class="one-on-one-bar">
+        <p class="one-on-one-kicker">One-on-One</p>
+        <button class="one-on-one-close" id="one-on-one-close" type="button">Close</button>
+      </div>
+      <div class="one-on-one-body">
+        <h2 id="one-on-one-title">Book a One-on-One Conversation</h2>
+        <p id="one-on-one-subcopy" class="one-on-one-subcopy">Pick a time that works for you, and a Google Meet invite will land straight in your inbox.</p>
+
+        <form id="one-on-one-form" class="one-on-one-form" novalidate>
+          <div class="one-on-one-field">
+            <label for="one-on-one-name">Full Name <span aria-hidden="true">*</span></label>
+            <input id="one-on-one-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            <p class="one-on-one-error" id="one-on-one-name-error" hidden></p>
+          </div>
+          <div class="one-on-one-field">
+            <label for="one-on-one-email">Email Address <span aria-hidden="true">*</span></label>
+            <input id="one-on-one-email" name="email" type="email" autocomplete="email" required maxlength="160" inputmode="email">
+            <p class="one-on-one-error" id="one-on-one-email-error" hidden></p>
+          </div>
+          <div class="one-on-one-field">
+            <label for="one-on-one-phone">Phone / WhatsApp <span class="optional">optional</span></label>
+            <input id="one-on-one-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel">
+          </div>
+          <div class="one-on-one-field">
+            <label for="one-on-one-topic">Topic / Role or Project <span aria-hidden="true">*</span></label>
+            <select id="one-on-one-topic" name="topic" required>
+              <option value="">Select a topic</option>
+              <option value="Full-time Role">Full-time Role</option>
+              <option value="Contract / Freelance">Contract / Freelance</option>
+              <option value="Live Broadcast Production">Live Broadcast Production</option>
+              <option value="Digital Marketing &amp; CRM">Digital Marketing &amp; CRM</option>
+              <option value="General Conversation">General Conversation</option>
+            </select>
+            <p class="one-on-one-error" id="one-on-one-topic-error" hidden></p>
+          </div>
+          <div class="one-on-one-field one-on-one-field-full">
+            <label for="one-on-one-notes">Short note <span class="optional">optional</span></label>
+            <textarea id="one-on-one-notes" name="notes" rows="3" maxlength="800" placeholder="A sentence or two about the role, production, or campaign."></textarea>
+          </div>
+          <div class="one-on-one-field">
+            <label for="one-on-one-date">Preferred Date <span aria-hidden="true">*</span></label>
+            <input id="one-on-one-date" name="date" type="date" required>
+            <p class="one-on-one-error" id="one-on-one-date-error" hidden></p>
+          </div>
+          <div class="one-on-one-field">
+            <label for="one-on-one-time">Preferred Time <span aria-hidden="true">*</span></label>
+            <select id="one-on-one-time" name="time" required>
+              <option value="">Select a time</option>
+            </select>
+            <p class="one-on-one-error" id="one-on-one-time-error" hidden></p>
+          </div>
+          <div class="one-on-one-field one-on-one-field-full">
+            <label for="one-on-one-timezone">Timezone</label>
+            <input id="one-on-one-timezone" name="timezone" type="text" autocomplete="off" spellcheck="false">
+            <p class="one-on-one-hint">Detected from your browser. Edit it if you will join from another zone.</p>
+          </div>
+          <p class="one-on-one-form-error" id="one-on-one-form-error" hidden role="alert"></p>
+          <div class="one-on-one-submit-row">
+            <button class="btn btn-primary" id="one-on-one-submit" type="submit">
+              <span class="one-on-one-submit-label">Request this conversation</span>
+              <span class="one-on-one-spinner" hidden aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <div id="one-on-one-success" class="one-on-one-success" hidden>
+          <p class="one-on-one-success-copy" id="one-on-one-success-copy">Request received — check your inbox shortly for your Google Meet invite.</p>
+          <div class="one-on-one-handoff" id="one-on-one-handoff" hidden>
+            <p>The booking inbox is not connected yet, so send these details now and Moses can confirm the time.</p>
+            <div class="one-on-one-handoff-actions">
+              <a class="btn btn-primary" id="one-on-one-mailto" href="mailto:mosesomat123@gmail.com">Send via Email</a>
+              <a class="btn btn-line" id="one-on-one-whatsapp" href="https://wa.me/2349060158102" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+            </div>
+          </div>
+          <button class="btn btn-line" id="one-on-one-done" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
     <form method="dialog" class="lightbox-bar">

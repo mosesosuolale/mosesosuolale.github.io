@@ -11,7 +11,9 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `index.html` | All page content |
 | `dreamer-fc-404.html` | 404 page linked from the Dreamer FC organisation card |
 | `styles.css` | Editorial layout and type (Fraunces + Inter) |
-| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox, weekly series hydration |
+| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox, weekly series hydration, One-on-One booking modal |
+| `scripts/google-apps-script/Code.gs` | Free Google Apps Script webhook that logs leads, creates a Meet invite, and emails Moses |
+| `scripts/google-apps-script/SETUP.md` | Five-step setup for the Sheet, Calendar service, and Web App URL |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
 | `assets/favicon.svg` | Vector browser icon |
 | `assets/favicon-32x32.png` | 32px PNG icon |
@@ -100,6 +102,12 @@ To add another real video, duplicate an `<article class="video-card">` inside `.
   <a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch on YouTube</a>
 </article>
 ```
+
+## One-on-One booking
+
+The closing banner **Book a One-on-One** button, the Services **Discuss a Role or Project** button, and the once-per-visitor slide-up card all open the same booking dialog. Contact phone, WhatsApp, email, and LinkedIn links stay in the Contact section.
+
+Until `ONE_ON_ONE_WEBHOOK_URL` in `script.js` contains a deployed Apps Script URL, a valid submission shows a handoff with **Send via Email** and **Message on WhatsApp**. After the URL is pasted, the form posts to Google, the Sheet stores the lead, and Calendar sends a Google Meet invite. Follow `scripts/google-apps-script/SETUP.md`.
 
 ## Theme
 
