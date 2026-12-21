@@ -7,7 +7,7 @@
   <meta name="description" content="404. Everything on the Dreamer FC project has been deleted.">
   <meta name="author" content="Moses Osuolale Abiola">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#F8F3EA" id="theme-color">
+  <meta name="theme-color" content="#f7f3ec" id="theme-color">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
@@ -21,7 +21,7 @@
       if (localStorage.getItem("theme") === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
         var themeMeta = document.getElementById("theme-color");
-        if (themeMeta) themeMeta.setAttribute("content", "#1D1814");
+        if (themeMeta) themeMeta.setAttribute("content", "#1c1916");
       }
     } catch (err) {}
     document.documentElement.classList.add("js");
@@ -37,7 +37,14 @@
         <img class="logo-dark" src="assets/omat-logo-dark.svg" width="34" height="34" alt="">
         <span class="brand-name">OMAT</span>
       </a>
-      <div class="header-actions">
+      <div class="header-end">
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          <a href="index.html#about">About</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a>
+        </nav>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.2 8.2 0 1 0 5 12.2A7 7 0 0 1 15.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
