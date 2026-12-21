@@ -781,6 +781,14 @@ section,
   border-bottom: 1px solid var(--caramel);
 }
 
+.org-grid .text-link,
+.media-card .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.2rem;
+}
+
 .text-link:hover {
   color: var(--caramel);
 }
