@@ -1,9 +1,8 @@
 (function () {
   "use strict";
 
-  // Paste the deployed Google Apps Script Web App URL here after SETUP.md.
-  // Example: https://script.google.com/macros/s/AKfycb.../exec
-  const ONE_ON_ONE_WEBHOOK_URL = "";
+  // Deployed Google Apps Script Web App URL. See scripts/google-apps-script/SETUP.md.
+  const ONE_ON_ONE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWTXm0C_9fzG2nHgCDiZPYF2_40YUfA-2PLcnNLbyX5zjjKXjrYMGoaO_7SCsc7pcm/exec";
   var ONE_ON_ONE_STORAGE_KEY = "omat_one_on_one_dismissed";
   var ONE_ON_ONE_EMAIL = "mosesomat123@gmail.com";
   var ONE_ON_ONE_WHATSAPP = "2349060158102";
