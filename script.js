@@ -204,6 +204,7 @@
     lightboxImg.src = src;
     lightboxImg.alt = card.getAttribute("data-alt") || "";
     lightboxCaption.textContent = card.getAttribute("data-caption") || "";
+    dialog.classList.toggle("lightbox-fit", card.classList.contains("snapshot-card"));
     if (typeof dialog.showModal === "function") {
       dialog.showModal();
     } else {
@@ -222,6 +223,7 @@
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", function () {
+      dialog.classList.remove("lightbox-fit");
       if (lightboxImg) {
         lightboxImg.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
         lightboxImg.alt = "";
