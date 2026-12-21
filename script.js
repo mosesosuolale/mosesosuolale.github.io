@@ -147,6 +147,57 @@
   var lightboxCaption = document.getElementById("lightbox-caption");
   var proofCards = document.querySelectorAll(".proof-card");
 
+  function hydrateSeriesCard(card, issue) {
+    if (!card || !issue) return;
+    var thumbLink = card.querySelector(".series-thumb");
+    var thumbImg = card.querySelector(".series-thumb img");
+    var badge = card.querySelector(".series-badge");
+    var title = card.querySelector(".series-title");
+    var summary = card.querySelector(".series-summary");
+    var cta = card.querySelector(".series-cta");
+    var label = issue.label || issue.series || "";
+    var displayDate = issue.displayDate || "";
+    var url = issue.url || "";
+    var thumbnail = issue.thumbnail || "";
+
+    if (badge && (label || displayDate)) {
+      badge.textContent = displayDate ? label + " · " + displayDate : label;
+    }
+    if (title && issue.title) title.textContent = issue.title;
+    if (summary && issue.summary) summary.textContent = issue.summary;
+    if (url) {
+      if (thumbLink) thumbLink.setAttribute("href", url);
+      if (cta) cta.setAttribute("href", url);
+    }
+    if (thumbImg && thumbnail) {
+      thumbImg.src = thumbnail;
+      if (issue.title) {
+        thumbImg.alt = (label ? label + " graphic: " : "") + issue.title;
+      }
+    }
+  }
+
+  function hydrateLatestSeries() {
+    var tipCard = document.getElementById("series-tip");
+    var fridayCard = document.getElementById("series-friday");
+    if (!tipCard && !fridayCard) return;
+    if (typeof fetch !== "function") return;
+
+    fetch("assets/series/latest-series.json", { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("series json unavailable");
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== "object") return;
+        hydrateSeriesCard(tipCard, data.tipTuesday);
+        hydrateSeriesCard(fridayCard, data.followUpFriday);
+      })
+      .catch(function () {});
+  }
+
+  hydrateLatestSeries();
+
   function openProof(card) {
     if (!dialog || !lightboxImg || !lightboxCaption) return;
     var src = card.getAttribute("data-src");

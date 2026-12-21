@@ -11,13 +11,15 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `index.html` | All page content |
 | `dreamer-fc-404.html` | 404 page linked from the Dreamer FC organisation card |
 | `styles.css` | Editorial layout and type (Fraunces + Inter) |
-| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox |
+| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox, weekly series hydration |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
 | `assets/favicon.svg` | Vector browser icon |
 | `assets/favicon-32x32.png` | 32px PNG icon |
 | `assets/favicon-16x16.png` | 16px PNG icon |
 | `assets/apple-touch-icon.png` | Home-screen icon |
 | `assets/images/` | Web-sized portraits and campaign screenshots |
+| `assets/results/` | Blurred Meta Ads and Shopify performance screenshots |
+| `assets/series/` | Latest Tip Tuesday and Follow-Up Friday thumbnails plus `latest-series.json` |
 | `assets/logos/` | Local official tool logos used in the Tools section |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
 
@@ -64,7 +66,11 @@ That button appears in the header, the hero, the contact section, and the footer
 
 ## Portraits and proof screenshots
 
-Web-sized files live in `assets/images/`. The hero uses a transparent cutout of the grey-suit portrait (`moses-suit-cutout.webp`, with a smaller sibling). The original studio file remains at `moses-suit.webp`. Contact is text and links only. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`.
+Web-sized files live in `assets/images/`. The hero uses a transparent cutout of the grey-suit portrait (`moses-suit-cutout.webp`, with a smaller sibling). The original studio file remains at `moses-suit.webp`. Contact is text and links only. The four dashboard files are the campaign proof gallery. Clicking a card opens `#lightbox`. Blurred Meta Ads and Shopify snapshots live in `assets/results/` and open in the same lightbox.
+
+## Weekly LinkedIn series
+
+`#series` shows the latest Tip Tuesday and Follow-Up Friday issues. The cards are written in `index.html` as a fallback, then `script.js` hydrates them from `assets/series/latest-series.json`. To publish a new issue, replace the matching thumbnail in `assets/series/` and update `latest-series.json` with the new title, summary, date, LinkedIn URL, and thumbnail path. The HTML can stay unchanged.
 
 To replace a photo, export a WebP (portraits around 1400px wide, screenshots near their original width at quality 90) and keep the same file name, or update the `src` in `index.html`.
 
