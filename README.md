@@ -9,6 +9,7 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | Path | Purpose |
 | --- | --- |
 | `index.html` | All page content |
+| `dreamer-fc-404.html` | 404 page linked from the Dreamer FC organisation card |
 | `styles.css` | Editorial layout and type (Fraunces + Inter) |
 | `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
@@ -17,6 +18,7 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `assets/favicon-16x16.png` | 16px PNG icon |
 | `assets/apple-touch-icon.png` | Home-screen icon |
 | `assets/images/` | Web-sized portraits and campaign screenshots |
+| `assets/logos/` | Local official tool logos used in the Tools section |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll and publish the files as they are |
 
 ## Preview locally
