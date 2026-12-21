@@ -58,7 +58,7 @@ Keep dates, employers, and results aligned with the CV. Do not add metrics, test
 <a href="assets/Moses-Osuolale-Abiola-CV.pdf" download="Moses Osuolale Abiola-CV.pdf">Download CV</a>
 ```
 
-That button appears in the hero, the contact section, and the footer. The header keeps a persistent Get in Touch link.
+That button appears in the header, the hero, the contact section, and the footer.
 
 ## Portraits and proof screenshots
 
