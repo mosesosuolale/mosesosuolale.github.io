@@ -68,7 +68,7 @@ To replace a photo, export a WebP (portraits around 1400px wide, screenshots nea
 
 ## YouTube videos
 
-The Work section frames three campaigns as Goal → What I Did → Result, then shows the Smartlead.ai funnel as proportional bars. `#videos` already embeds five real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
+The Work section frames three campaigns as Goal → What I Did → Result, then shows the Smartlead.ai funnel as proportional bars. `#ministry-media` lists verified Facebook posts, reels, and live broadcasts for Ancient Floodgate Global Ministry, Household of Faith Global Outreach, and Christian Ladies Conference. `#videos` already embeds five real videos with `youtube-nocookie.com` and a “Watch on YouTube” link under each player:
 
 - `OuOtC62bcLc` and `NTJk4e_bXwg` — part of the live streaming production team
 - `Yt8L9ITHjL4` — edited select podcast episodes

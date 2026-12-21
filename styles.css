@@ -583,6 +583,8 @@ section,
 .case-study h3,
 .funnel-block h3,
 .proof-extra h3,
+.ministry-media h3,
+.media-card h3,
 .workflow h3,
 .engage-card h3,
 .video-card h3,
@@ -621,6 +623,7 @@ section,
 
 .funnel-block,
 .proof-extra,
+.ministry-media,
 .workflow {
   margin-top: 2.75rem;
   padding-top: 1.6rem;
@@ -629,6 +632,7 @@ section,
 
 .funnel-block h3,
 .proof-extra h3,
+.ministry-media h3,
 .workflow h3 {
   font-size: clamp(1.45rem, 2.3vw, 1.85rem);
 }
@@ -777,6 +781,14 @@ section,
   border-bottom: 1px solid var(--caramel);
 }
 
+.org-grid .text-link,
+.media-card .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.2rem;
+}
+
 .text-link:hover {
   color: var(--caramel);
 }
@@ -790,7 +802,8 @@ section,
 }
 
 .org-grid li,
-.engage-card {
+.engage-card,
+.media-card {
   min-width: 0;
   padding: 1.15rem 1.15rem 1.2rem;
   border: 1px solid var(--sand);
@@ -801,11 +814,65 @@ section,
   color: var(--heading);
   font-size: 1.25rem;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .org-meta {
   margin-top: 0.35rem;
   font-size: 0.92rem;
+}
+
+.media-grid {
+  display: grid;
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.media-card h3 {
+  margin-top: 0.15rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.media-card .org-meta {
+  margin-top: 0.3rem;
+}
+
+.media-card .text-link {
+  margin-top: 0.7rem;
+}
+
+.media-label {
+  margin: 1.05rem 0 0.35rem;
+  color: var(--caramel);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.media-links {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.media-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--heading);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  overflow-wrap: anywhere;
+}
+
+.media-links a:hover {
+  color: var(--caramel);
+  border-bottom-color: var(--caramel);
 }
 
 .engage-card h3 {
@@ -1343,6 +1410,10 @@ section,
 }
 
 @media (min-width: 900px) {
+  .media-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
     align-items: end;
@@ -1478,6 +1549,7 @@ section,
 
   .role,
   .engage-card,
+  .media-card,
   .video-card,
   .proof-card,
   .case-study {
