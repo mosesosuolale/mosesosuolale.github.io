@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  // Deployed Google Apps Script Web App URL. See scripts/google-apps-script/SETUP.md.
+  const ONE_ON_ONE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWTXm0C_9fzG2nHgCDiZPYF2_40YUfA-2PLcnNLbyX5zjjKXjrYMGoaO_7SCsc7pcm/exec";
+  var ONE_ON_ONE_STORAGE_KEY = "omat_one_on_one_dismissed";
+  var ONE_ON_ONE_EMAIL = "mosesomat123@gmail.com";
+  var ONE_ON_ONE_WHATSAPP = "2349060158102";
+
   var root = document.documentElement;
   var themeBtn = document.getElementById("theme-toggle");
   var themeMeta = document.getElementById("theme-color");
@@ -176,5 +182,360 @@
         lightboxImg.alt = "";
       }
     });
+  }
+
+  var oneOnOneDialog = document.getElementById("one-on-one-dialog");
+  var oneOnOneForm = document.getElementById("one-on-one-form");
+  var oneOnOneClose = document.getElementById("one-on-one-close");
+  var oneOnOneDone = document.getElementById("one-on-one-done");
+  var oneOnOneSuccess = document.getElementById("one-on-one-success");
+  var oneOnOneSuccessCopy = document.getElementById("one-on-one-success-copy");
+  var oneOnOneHandoff = document.getElementById("one-on-one-handoff");
+  var oneOnOneMailto = document.getElementById("one-on-one-mailto");
+  var oneOnOneWhatsapp = document.getElementById("one-on-one-whatsapp");
+  var oneOnOneSubmit = document.getElementById("one-on-one-submit");
+  var oneOnOneSubmitLabel = oneOnOneSubmit ? oneOnOneSubmit.querySelector(".one-on-one-submit-label") : null;
+  var oneOnOneSpinner = oneOnOneSubmit ? oneOnOneSubmit.querySelector(".one-on-one-spinner") : null;
+  var oneOnOneFormError = document.getElementById("one-on-one-form-error");
+  var oneOnOneDate = document.getElementById("one-on-one-date");
+  var oneOnOneTime = document.getElementById("one-on-one-time");
+  var oneOnOneTimezone = document.getElementById("one-on-one-timezone");
+  var oneOnOneNudge = document.getElementById("one-on-one-nudge");
+  var oneOnOneNudgeDismiss = document.getElementById("one-on-one-nudge-dismiss");
+  var oneOnOneOpeners = document.querySelectorAll(".js-open-one-on-one");
+  var oneOnOneLastFocus = null;
+  var oneOnOneNudgeShown = false;
+  var oneOnOneNudgeTimer = null;
+
+  function oneOnOneStored() {
+    try {
+      return localStorage.getItem(ONE_ON_ONE_STORAGE_KEY) === "1";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function markOneOnOneDone() {
+    try {
+      localStorage.setItem(ONE_ON_ONE_STORAGE_KEY, "1");
+    } catch (err) {}
+  }
+
+  function todayISODate() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1).padStart(2, "0");
+    var day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function fillTimeSlots() {
+    if (!oneOnOneTime) return;
+    var hour;
+    var minute;
+    for (hour = 8; hour <= 18; hour += 1) {
+      for (minute = 0; minute < 60; minute += 30) {
+        if (hour === 18 && minute > 0) break;
+        var value = String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+        var option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        oneOnOneTime.appendChild(option);
+      }
+    }
+  }
+
+  function detectTimezone() {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function hideOneOnOneNudge() {
+    if (!oneOnOneNudge) return;
+    oneOnOneNudge.hidden = true;
+    document.body.classList.remove("has-one-on-one-nudge");
+  }
+
+  function showOneOnOneNudge() {
+    if (!oneOnOneNudge || oneOnOneNudgeShown || oneOnOneStored()) return;
+    if (oneOnOneDialog && oneOnOneDialog.open) return;
+    if (dialog && dialog.open) return;
+    oneOnOneNudge.hidden = false;
+    document.body.classList.add("has-one-on-one-nudge");
+    oneOnOneNudgeShown = true;
+    if (oneOnOneNudgeTimer) {
+      window.clearTimeout(oneOnOneNudgeTimer);
+      oneOnOneNudgeTimer = null;
+    }
+  }
+
+  function scrolledPastSixtyPercent() {
+    var doc = document.documentElement;
+    var scrollable = doc.scrollHeight - window.innerHeight;
+    if (scrollable <= 0) return true;
+    return window.scrollY / scrollable >= 0.6;
+  }
+
+  function maybeShowNudgeFromScroll() {
+    if (scrolledPastSixtyPercent()) showOneOnOneNudge();
+  }
+
+  function setFieldError(id, message) {
+    var field = document.getElementById(id);
+    var error = document.getElementById(id + "-error");
+    if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
+    if (error) {
+      error.hidden = !message;
+      error.textContent = message || "";
+    }
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function readOneOnOneForm() {
+    return {
+      name: (document.getElementById("one-on-one-name").value || "").trim(),
+      email: (document.getElementById("one-on-one-email").value || "").trim(),
+      phone: (document.getElementById("one-on-one-phone").value || "").trim(),
+      topic: (document.getElementById("one-on-one-topic").value || "").trim(),
+      notes: (document.getElementById("one-on-one-notes").value || "").trim(),
+      date: (oneOnOneDate && oneOnOneDate.value) || "",
+      time: (oneOnOneTime && oneOnOneTime.value) || "",
+      timezone: (oneOnOneTimezone && oneOnOneTimezone.value.trim()) || detectTimezone()
+    };
+  }
+
+  function validateOneOnOneForm(payload) {
+    var valid = true;
+    setFieldError("one-on-one-name", "");
+    setFieldError("one-on-one-email", "");
+    setFieldError("one-on-one-topic", "");
+    setFieldError("one-on-one-date", "");
+    setFieldError("one-on-one-time", "");
+    if (oneOnOneFormError) {
+      oneOnOneFormError.hidden = true;
+      oneOnOneFormError.textContent = "";
+    }
+
+    if (!payload.name) {
+      setFieldError("one-on-one-name", "Please enter your full name.");
+      valid = false;
+    }
+    if (!payload.email) {
+      setFieldError("one-on-one-email", "Please enter your email address.");
+      valid = false;
+    } else if (!isValidEmail(payload.email)) {
+      setFieldError("one-on-one-email", "Please enter a valid email address.");
+      valid = false;
+    }
+    if (!payload.topic) {
+      setFieldError("one-on-one-topic", "Please choose a topic.");
+      valid = false;
+    }
+    if (!payload.date) {
+      setFieldError("one-on-one-date", "Please choose a preferred date.");
+      valid = false;
+    } else if (payload.date < todayISODate()) {
+      setFieldError("one-on-one-date", "Please choose today or a later date.");
+      valid = false;
+    }
+    if (!payload.time) {
+      setFieldError("one-on-one-time", "Please choose a preferred time.");
+      valid = false;
+    }
+    if (!payload.timezone) {
+      if (oneOnOneFormError) {
+        oneOnOneFormError.hidden = false;
+        oneOnOneFormError.textContent = "Please confirm your timezone.";
+      }
+      valid = false;
+    }
+    return valid;
+  }
+
+  function leadMessage(payload) {
+    return [
+      "One-on-One conversation request",
+      "Name: " + payload.name,
+      "Email: " + payload.email,
+      "Phone / WhatsApp: " + (payload.phone || "—"),
+      "Topic: " + payload.topic,
+      "Notes: " + (payload.notes || "—"),
+      "Preferred date: " + payload.date,
+      "Preferred time: " + payload.time,
+      "Timezone: " + payload.timezone
+    ].join("\n");
+  }
+
+  function setSubmitting(isSubmitting) {
+    if (!oneOnOneSubmit) return;
+    oneOnOneSubmit.disabled = isSubmitting;
+    if (oneOnOneSubmitLabel) {
+      oneOnOneSubmitLabel.textContent = isSubmitting ? "Sending request…" : "Request this conversation";
+    }
+    if (oneOnOneSpinner) oneOnOneSpinner.hidden = !isSubmitting;
+  }
+
+  function showOneOnOneSuccess(payload, usedWebhook) {
+    if (oneOnOneForm) {
+      oneOnOneForm.hidden = true;
+      oneOnOneForm.setAttribute("hidden", "");
+    }
+    if (oneOnOneSuccess) oneOnOneSuccess.hidden = false;
+    if (oneOnOneSuccessCopy) {
+      oneOnOneSuccessCopy.textContent = usedWebhook
+        ? "Request received — check your inbox shortly for your Google Meet invite."
+        : "Your details are ready. Send them now so Moses can confirm the conversation.";
+    }
+    if (oneOnOneHandoff) oneOnOneHandoff.hidden = usedWebhook;
+    if (!usedWebhook) {
+      var message = leadMessage(payload);
+      if (oneOnOneMailto) {
+        oneOnOneMailto.href =
+          "mailto:" +
+          ONE_ON_ONE_EMAIL +
+          "?subject=" +
+          encodeURIComponent("One-on-One conversation request") +
+          "&body=" +
+          encodeURIComponent(message);
+      }
+      if (oneOnOneWhatsapp) {
+        oneOnOneWhatsapp.href =
+          "https://wa.me/" + ONE_ON_ONE_WHATSAPP + "?text=" + encodeURIComponent(message);
+      }
+    }
+    markOneOnOneDone();
+    hideOneOnOneNudge();
+    if (oneOnOneDone) oneOnOneDone.focus();
+  }
+
+  function resetOneOnOneDialog() {
+    if (oneOnOneForm) {
+      oneOnOneForm.hidden = false;
+      oneOnOneForm.removeAttribute("hidden");
+      oneOnOneForm.reset();
+    }
+    if (oneOnOneSuccess) oneOnOneSuccess.hidden = true;
+    if (oneOnOneHandoff) oneOnOneHandoff.hidden = true;
+    setSubmitting(false);
+    setFieldError("one-on-one-name", "");
+    setFieldError("one-on-one-email", "");
+    setFieldError("one-on-one-topic", "");
+    setFieldError("one-on-one-date", "");
+    setFieldError("one-on-one-time", "");
+    if (oneOnOneFormError) {
+      oneOnOneFormError.hidden = true;
+      oneOnOneFormError.textContent = "";
+    }
+    if (oneOnOneDate) oneOnOneDate.min = todayISODate();
+    if (oneOnOneTimezone) oneOnOneTimezone.value = detectTimezone();
+  }
+
+  function openOneOnOneDialog() {
+    if (!oneOnOneDialog) return;
+    hideOneOnOneNudge();
+    if (oneOnOneNudgeShown) markOneOnOneDone();
+    oneOnOneLastFocus = document.activeElement;
+    resetOneOnOneDialog();
+    if (typeof oneOnOneDialog.showModal === "function") {
+      oneOnOneDialog.showModal();
+    } else {
+      oneOnOneDialog.setAttribute("open", "");
+    }
+    var nameField = document.getElementById("one-on-one-name");
+    if (nameField) nameField.focus();
+  }
+
+  function closeOneOnOneDialog() {
+    if (!oneOnOneDialog) return;
+    if (typeof oneOnOneDialog.close === "function") {
+      oneOnOneDialog.close();
+    } else {
+      oneOnOneDialog.removeAttribute("open");
+    }
+    if (oneOnOneLastFocus && typeof oneOnOneLastFocus.focus === "function") {
+      oneOnOneLastFocus.focus();
+    }
+  }
+
+  fillTimeSlots();
+  if (oneOnOneDate) oneOnOneDate.min = todayISODate();
+  if (oneOnOneTimezone) oneOnOneTimezone.value = detectTimezone();
+
+  oneOnOneOpeners.forEach(function (opener) {
+    opener.addEventListener("click", function (event) {
+      event.preventDefault();
+      openOneOnOneDialog();
+    });
+  });
+
+  if (oneOnOneClose) {
+    oneOnOneClose.addEventListener("click", closeOneOnOneDialog);
+  }
+  if (oneOnOneDone) {
+    oneOnOneDone.addEventListener("click", closeOneOnOneDialog);
+  }
+  if (oneOnOneDialog) {
+    oneOnOneDialog.addEventListener("click", function (event) {
+      if (event.target === oneOnOneDialog) closeOneOnOneDialog();
+    });
+    oneOnOneDialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      closeOneOnOneDialog();
+    });
+  }
+
+  if (oneOnOneForm) {
+    oneOnOneForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var payload = readOneOnOneForm();
+      if (!validateOneOnOneForm(payload)) {
+        var firstInvalid = oneOnOneForm.querySelector("[aria-invalid='true']");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!ONE_ON_ONE_WEBHOOK_URL) {
+        showOneOnOneSuccess(payload, false);
+        return;
+      }
+
+      setSubmitting(true);
+      fetch(ONE_ON_ONE_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(function () {
+          showOneOnOneSuccess(payload, true);
+        })
+        .catch(function () {
+          setSubmitting(false);
+          if (oneOnOneFormError) {
+            oneOnOneFormError.hidden = false;
+            oneOnOneFormError.textContent =
+              "The request could not be sent automatically. You can still email or WhatsApp the details below.";
+          }
+          showOneOnOneSuccess(payload, false);
+        });
+    });
+  }
+
+  if (oneOnOneNudgeDismiss) {
+    oneOnOneNudgeDismiss.addEventListener("click", function () {
+      markOneOnOneDone();
+      hideOneOnOneNudge();
+    });
+  }
+
+  if (!oneOnOneStored()) {
+    window.addEventListener("scroll", maybeShowNudgeFromScroll, { passive: true });
+    maybeShowNudgeFromScroll();
+    oneOnOneNudgeTimer = window.setTimeout(showOneOnOneNudge, 35000);
   }
 })();
