@@ -586,7 +586,6 @@ section,
 .proof-extra h3,
 .ministry-media h3,
 .media-card h3,
-.workflow h3,
 .engage-card h3,
 .video-card h3,
 .proof-title,
@@ -624,8 +623,7 @@ section,
 
 .funnel-block,
 .proof-extra,
-.ministry-media,
-.workflow {
+.ministry-media {
   margin-top: 2.75rem;
   padding-top: 1.6rem;
   border-top: 1px solid var(--sand);
@@ -633,8 +631,7 @@ section,
 
 .funnel-block h3,
 .proof-extra h3,
-.ministry-media h3,
-.workflow h3 {
+.ministry-media h3 {
   font-size: clamp(1.45rem, 2.3vw, 1.85rem);
 }
 
@@ -892,30 +889,6 @@ section,
 
 .section-cta {
   margin-top: 1.5rem;
-}
-
-.workflow-steps {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.workflow-steps li {
-  position: relative;
-  padding: 1.1rem 1.1rem 1.15rem;
-  border-top: 1px solid var(--sand);
-}
-
-.workflow-steps h4 {
-  margin-top: 0.35rem;
-  color: var(--heading);
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.workflow-steps p:last-child {
-  margin-top: 0.45rem;
-  color: var(--ink);
 }
 
 .filters {
@@ -1386,27 +1359,6 @@ section,
     grid-template-columns: 15.5rem minmax(0, 1fr);
     gap: 0.5rem 2.5rem;
     align-items: start;
-  }
-
-  .workflow-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    border-top: 1px solid var(--sand);
-  }
-
-  .workflow-steps li {
-    padding: 1.25rem 1.2rem 0.4rem 0;
-    border-top: 0;
-    border-right: 1px solid var(--sand);
-  }
-
-  .workflow-steps li:last-child {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  .workflow-steps li + li {
-    padding-left: 1.2rem;
   }
 }
 
