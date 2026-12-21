@@ -73,7 +73,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.matchMedia("(min-width: 980px)").matches) setMenu(false);
+      if (window.matchMedia("(min-width: 1100px)").matches) setMenu(false);
     });
   }
 
