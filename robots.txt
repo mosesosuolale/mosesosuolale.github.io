@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mosesosuolale.github.io/sitemap.xml
