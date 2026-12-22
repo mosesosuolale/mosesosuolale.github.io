@@ -44,6 +44,25 @@
     });
   }
 
+  var brandLink = document.querySelector("a.brand[href='#top']");
+  if (brandLink) {
+    brandLink.addEventListener("click", function (event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", "#top");
+      }
+    });
+  }
+
   var menuBtn = document.getElementById("menu-toggle");
   var nav = document.getElementById("site-nav");
   var filters = document.querySelectorAll("[data-filter]");
