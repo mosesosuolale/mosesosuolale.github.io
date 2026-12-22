@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-22T00:05:00+01:00",
+  "updatedAt": "2026-12-22T08:16:00+01:00",
   "tipTuesday": {
     "series": "Tip Tuesday",
-    "issue": 2,
-    "label": "Tip Tuesday #2",
-    "date": "2026-12-01",
-    "displayDate": "Dec 1, 2026",
-    "title": "A missed call is a lead walking out the door.",
-    "summary": "A step-by-step GoHighLevel workflow for automatically texting back missed, busy, or unanswered incoming calls using the Call Details trigger.",
-    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533629483254177793/",
-    "thumbnail": "assets/series/tip-tuesday-02.png",
-    "sourceThumbnailPath": "/workspace/posts/series/tip-tuesday-02.png"
+    "issue": 5,
+    "label": "Tip Tuesday #5",
+    "date": "2026-12-22",
+    "displayDate": "Dec 22, 2026",
+    "title": "Nobody wants a sales text at 2 AM.",
+    "summary": "How to set a Time Window and Contact Timezone in GoHighLevel Workflow Settings so automated SMS, emails, and calls only send during business hours.",
+    "url": "https://www.linkedin.com/posts/moses-osuolale_tiptuesday-gohighlevel-marketingautomation-share-7541038817215168513-dGvH/",
+    "thumbnail": "assets/series/tip-tuesday-05.png",
+    "sourceThumbnailPath": "/workspace/posts/series/tip-tuesday-05.png"
   },
   "followUpFriday": {
     "series": "Follow-Up Friday",
