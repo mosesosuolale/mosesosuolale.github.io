@@ -605,7 +605,7 @@ section,
 .about-hero {
   display: grid;
   gap: 2.25rem 3rem;
-  align-items: center;
+  align-items: start;
 }
 
 .about-portrait {
@@ -651,8 +651,81 @@ section,
   line-height: 1.7;
 }
 
-.about-copy .btn-pill {
+.about-story {
+  margin-top: 0.15rem;
+}
+
+html.js .about-story {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+html.js .about-story.is-open {
+  grid-template-rows: 1fr;
+}
+
+.about-story-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.about-story-block {
+  padding-top: 1.15rem;
+}
+
+.about-story-block h3 {
+  color: #1f4a33;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.about-story-block p {
+  margin-top: 0.45rem;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   margin-top: 1.6rem;
+}
+
+.about-copy .btn-pill,
+.about-copy .btn-pill-line {
+  margin-top: 0;
+}
+
+.btn-pill-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 15px 28px;
+  border: 1px solid #1f4a33;
+  border-radius: 9999px;
+  background: transparent;
+  color: #1f4a33;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .btn-pill-line:hover {
+    background: #1f4a33;
+    color: #ffffff;
+  }
+}
+
+html:not(.js) .btn-pill-line {
+  display: none;
 }
 
 .about-facts {
@@ -1820,7 +1893,8 @@ body.has-one-on-one-nudge {
 }
 
 :root[data-theme="dark"] .brand,
-:root[data-theme="dark"] .about-copy h2 {
+:root[data-theme="dark"] .about-copy h2,
+:root[data-theme="dark"] .about-story-block h3 {
   color: #b7d4c0;
 }
 
@@ -1835,6 +1909,7 @@ body.has-one-on-one-nudge {
 
 :root[data-theme="dark"] .lede,
 :root[data-theme="dark"] .about-copy p,
+:root[data-theme="dark"] .about-story-block p,
 :root[data-theme="dark"] .about-facts dd,
 :root[data-theme="dark"] .site-nav a:hover,
 :root[data-theme="dark"] .site-nav a[aria-current="true"] {
@@ -1869,6 +1944,18 @@ body.has-one-on-one-nudge {
 :root[data-theme="dark"] .btn-pill:hover {
   background: #1f4a33;
   color: #ffffff;
+}
+
+:root[data-theme="dark"] .btn-pill-line {
+  border-color: #f4efe6;
+  color: #f4efe6;
+}
+
+@media (hover: hover) {
+  :root[data-theme="dark"] .btn-pill-line:hover {
+    background: #f4efe6;
+    color: #1c1916;
+  }
 }
 
 :root[data-theme="dark"] .brand .logo-light,
@@ -2114,6 +2201,10 @@ body.has-one-on-one-nudge {
     scroll-behavior: auto;
   }
 
+  html.js .about-story {
+    transition: none;
+  }
+
   .one-on-one-spinner {
     animation: none;
     border-top-color: var(--cream);
@@ -2126,6 +2217,7 @@ body.has-one-on-one-nudge {
   .skip-link,
   .filters,
   .actions,
+  .about-actions .btn-pill-line,
   .theme-toggle,
   .closing-banner,
   .contact-actions,
@@ -2143,5 +2235,10 @@ body.has-one-on-one-nudge {
   .series-card,
   .case-study {
     break-inside: avoid;
+  }
+
+  html.js .about-story {
+    display: block;
+    grid-template-rows: none;
   }
 }

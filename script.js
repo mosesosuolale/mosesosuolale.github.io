@@ -63,6 +63,28 @@
     });
   }
 
+  var aboutStory = document.getElementById("about-full-story");
+  var aboutStoryToggle = document.getElementById("about-story-toggle");
+
+  function setAboutStory(open) {
+    if (!aboutStory || !aboutStoryToggle) return;
+    aboutStory.classList.toggle("is-open", open);
+    aboutStoryToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    aboutStoryToggle.textContent = open ? "Show less" : "Read full story";
+    if (open) {
+      aboutStory.removeAttribute("aria-hidden");
+    } else {
+      aboutStory.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  if (aboutStory && aboutStoryToggle) {
+    setAboutStory(false);
+    aboutStoryToggle.addEventListener("click", function () {
+      setAboutStory(aboutStoryToggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
   var menuBtn = document.getElementById("menu-toggle");
   var nav = document.getElementById("site-nav");
   var filters = document.querySelectorAll("[data-filter]");

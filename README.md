@@ -1,6 +1,6 @@
 # Moses Osuolale Abiola
 
-Personal portfolio for Moses Osuolale Abiola — live stream producer, video editor, and digital marketing specialist. The site is plain static HTML, CSS, and JavaScript at the repository root so GitHub Pages can serve it with no build step.
+Personal portfolio for Moses Osuolale Abiola — digital marketing specialist, live stream producer, and video editor. The site is plain static HTML, CSS, and JavaScript at the repository root so GitHub Pages can serve it with no build step.
 
 Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuolale.github.io](https://mosesosuolale.github.io)
 
@@ -11,7 +11,7 @@ Live URL, once GitHub Pages is enabled for this repository: [https://mosesosuola
 | `index.html` | All page content |
 | `dreamer-fc-404.html` | 404 page linked from the Dreamer FC organisation card |
 | `styles.css` | Editorial layout and type (Fraunces + Inter) |
-| `script.js` | Theme toggle, mobile menu, experience filters, proof lightbox, weekly series hydration, One-on-One booking modal |
+| `script.js` | Theme toggle, mobile menu, About story expand, experience filters, proof lightbox, weekly series hydration, One-on-One booking modal |
 | `scripts/google-apps-script/Code.gs` | Free Google Apps Script webhook that logs leads, creates a Meet invite, and emails Moses |
 | `scripts/google-apps-script/SETUP.md` | Five-step setup for the Sheet, Calendar service, and Web App URL |
 | `assets/Moses-Osuolale-Abiola-CV.pdf` | CV file the download button serves |
