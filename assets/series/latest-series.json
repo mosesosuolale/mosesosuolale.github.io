@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:16:00+01:00",
+  "updatedAt": "2026-12-25T15:30:00+01:00",
   "tipTuesday": {
     "series": "Tip Tuesday",
     "issue": 5,
@@ -14,14 +14,14 @@
   },
   "followUpFriday": {
     "series": "Follow-Up Friday",
-    "issue": 5,
-    "label": "Follow-Up Friday #5",
-    "date": "2026-12-18",
-    "displayDate": "Dec 18, 2026",
-    "title": "A \"not right now\" isn't always a \"never.\"",
-    "summary": "A real follow-up story and four practical habits for re-engaging warm prospects with fresh value while respecting a clear no.",
-    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539755941295063045/",
-    "thumbnail": "assets/series/follow-up-friday-05.png",
-    "sourceThumbnailPath": "/workspace/posts/series/follow-up-friday-05.png"
+    "issue": 6,
+    "label": "Follow-Up Friday #6",
+    "date": "2026-12-25",
+    "displayDate": "Dec 25, 2026",
+    "title": "Merry Christmas. Today’s only follow-up: a real \"thank you\" with no pitch attached.",
+    "summary": "Christmas edition of Follow-Up Friday: stepping away from pitches and work follow-ups to check in on the people who showed up for you this year.",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542232685528928256/",
+    "thumbnail": "assets/series/follow-up-friday-06.png",
+    "sourceThumbnailPath": "/workspace/posts/series/follow-up-friday-06.png"
   }
 }
