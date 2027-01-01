@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:30:00+01:00",
+  "updatedAt": "2027-01-01T13:15:00+01:00",
   "tipTuesday": {
     "series": "Tip Tuesday",
     "issue": 5,
@@ -14,14 +14,13 @@
   },
   "followUpFriday": {
     "series": "Follow-Up Friday",
-    "issue": 6,
-    "label": "Follow-Up Friday #6",
-    "date": "2026-12-25",
-    "displayDate": "Dec 25, 2026",
-    "title": "Merry Christmas. Today’s only follow-up: a real \"thank you\" with no pitch attached.",
-    "summary": "Christmas edition of Follow-Up Friday: stepping away from pitches and work follow-ups to check in on the people who showed up for you this year.",
-    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542232685528928256/",
-    "thumbnail": "assets/series/follow-up-friday-06.png",
-    "sourceThumbnailPath": "/workspace/posts/series/follow-up-friday-06.png"
+    "issue": 7,
+    "label": "Follow-Up Friday #7",
+    "date": "2027-01-01",
+    "displayDate": "Jan 1, 2027",
+    "title": "This new year, reopen quiet threads with one useful idea.",
+    "summary": "New Year edition: reopen last month's quiet cold email threads in the same thread with one useful idea, not just a greeting.",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7544737570149203968/",
+    "thumbnail": "assets/series/follow-up-friday-07.png"
   }
 }
